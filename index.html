@@ -165,19 +165,6 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
 
 /* STORES */
 .stores-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:48px;}
-/* STORES MINI */
-.stores-mini-section{margin-bottom:24px;}
-.stores-mini-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-.stores-mini-label{font-size:11px;font-weight:700;color:var(--orange);background:rgba(255,122,0,0.10);border:1px solid rgba(255,122,0,0.20);padding:3px 10px;border-radius:100px;}
-.stores-mini-title{font-size:15px;font-weight:800;color:var(--text);}
-.stores-grid-mini{display:flex;gap:10px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
-.stores-grid-mini::-webkit-scrollbar{display:none;}
-.stores-grid-mini .store-card{flex:0 0 auto;width:160px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;transition:box-shadow .2s,border-color .2s;}
-.stores-grid-mini .store-card:hover{border-color:var(--orange);box-shadow:0 4px 14px rgba(255,122,0,0.12);}
-.stores-grid-mini .store-avatar{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#FF7A00,#FF9933);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-.stores-grid-mini .store-name{font-size:12px;font-weight:700;color:var(--text);line-height:1.3;}
-.stores-grid-mini .store-meta{font-size:10px;color:var(--muted);}
-.stores-grid-mini .store-verified{font-size:10px;color:#16a34a;font-weight:600;}
 .store-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .25s;box-shadow:var(--shadow);}
 .store-card:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadowM);}
 .store-avatar{width:48px;height:48px;border-radius:10px;background:var(--orangeP);border:1px solid rgba(255,122,0,0.2);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
@@ -618,15 +605,6 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
       <div class="filter-chip" onclick="filterCat(this,'mixed')"><span>🏠</span> متنوع</div>
     </div>
 
-    <!-- المتاجر المشاركة (مصغّرة) -->
-    <div id="stores" class="stores-mini-section">
-      <div class="stores-mini-header">
-        <span class="stores-mini-label">🏪 شركاؤنا</span>
-        <span class="stores-mini-title">المتاجر المشاركة</span>
-      </div>
-      <div class="stores-grid-mini" id="stores-grid"><div style="text-align:center;padding:12px;color:var(--muted);font-size:13px;width:100%">جاري التحميل...</div></div>
-    </div>
-
     <div class="hot-section" id="deals-section">
       <div class="hot-header">
         <span style="font-size:22px">🔥</span>
@@ -649,6 +627,11 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
         <div class="cat-card" onclick="filterCat(document.querySelectorAll('.filter-chip')[4],'decor')"><div class="cat-emoji">🪴</div><div class="cat-name">ديكور منزلي</div><div class="cat-count">عروض متاحة</div></div>
         <div class="cat-card"><div class="cat-emoji">💡</div><div class="cat-name">إضاءة</div><div class="cat-count">قريباً</div></div>
       </div>
+    </div>
+
+    <div id="stores">
+      <div class="section-header"><div class="section-title"><small>شركاؤنا</small>المتاجر المشاركة</div></div>
+      <div class="stores-grid" id="stores-grid"><div style="grid-column:span 4;text-align:center;padding:20px;color:var(--muted);font-size:13px">جاري التحميل...</div></div>
     </div>
 
     <!-- بطاقة أصحاب المتاجر -->
@@ -690,14 +673,14 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
         <div><div class="footer-logo">عُروضي<em>.</em></div><p class="footer-desc">منصة عروض الأثاث الأولى في الرياض — نجمع أفضل الخصومات من أكبر المتاجر في مكان واحد.</p></div>
         <div class="footer-col"><h5>للمتسوقين</h5><ul><li><a href="#">العروض الحالية</a></li><li><a href="#">المناسبات</a></li><li><a href="#">المتاجر</a></li></ul></div>
         <div class="footer-col"><h5>للمتاجر</h5><ul><li><a href="#" onclick="showPage('login');return false">تسجيل الدخول</a></li><li><a href="#">الباقات</a></li><li><a href="#">الدعم</a></li></ul></div>
-        <div class="footer-col"><h5>تواصل معنا</h5><ul><li><a href="#">واتساب</a></li><li><a href="#">إنستقرام</a></li><li><a href="#">تويتر</a></li></ul></div>
+        <div class="footer-col"><h5>تواصل معنا</h5><ul><li><a href="https://wa.me/966580219009" target="_blank">واتساب</a></li><li><a href="#">إنستقرام</a></li><li><a href="#">تويتر</a></li></ul></div>
       </div>
       <div class="footer-bottom">
         <p>© ٢٠٢٦ عُروضي · الرياض · جميع الحقوق محفوظة</p>
         <div class="socials">
           <div class="soc" onclick="showToast('𝕏 تابعنا!')">𝕏</div>
           <div class="soc" onclick="showToast('📸 إنستقرام!')">📷</div>
-          <div class="soc" onclick="showToast('💬 واتساب!')">💬</div>
+          <div class="soc" onclick="window.open('https://wa.me/966580219009','_blank')">💬</div>
         </div>
       </div>
     </div>
@@ -1075,9 +1058,9 @@ function setOccTab(el) {
 }
 
 async function loadStores(){
-  const{data:stores}=await sb.from("stores").select("*").limit(12);
+  const{data:stores}=await sb.from("stores").select("*").limit(8);
   const grid=document.getElementById("stores-grid");
-  if(!stores||stores.length===0){grid.innerHTML='<div style="text-align:center;padding:12px;color:var(--muted);font-size:13px;width:100%">لا توجد متاجر مشاركة بعد</div>';return;}
+  if(!stores||stores.length===0){grid.innerHTML='<div style="grid-column:span 4;text-align:center;padding:20px;color:var(--muted);font-size:13px">لا توجد متاجر مشاركة بعد</div>';return;}
   grid.innerHTML="";
   stores.forEach(s=>{
     grid.insertAdjacentHTML("beforeend",`<div class="store-card"><div class="store-avatar">🛋️</div><div><div class="store-name">${s.name_ar}</div><div class="store-meta">${s.city||"الرياض"}</div><div class="store-verified">✅ موثّق</div></div></div>`);
@@ -1539,7 +1522,7 @@ async function sendContactMsg() {
   if (error) {
     // إذا الجدول غير موجود، نرسل عبر واتساب كبديل
     const waText = encodeURIComponent(`*رسالة من عُروضي*\nالاسم: ${name}\nالتواصل: ${email}\nالنوع: ${typeLabels[type]}\nالرسالة: ${msg}`);
-    window.open(`https://wa.me/966XXXXXXXXX?text=${waText}`, '_blank');
+    window.open(`https://wa.me/966580219009?text=${waText}`, '_blank');
     showToast('✅ سيتم تحويلك للواتساب');
     closeContactModal();
     return;
