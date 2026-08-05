@@ -522,12 +522,17 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
 
   <div class="occasions-bar" id="occasions">
     <div class="occ-tabs">
-      <div class="occ-tab active" onclick="setOccTab(this)"><span class="dot"></span> الكل</div>
-      <div class="occ-tab" onclick="setOccTab(this)"><span class="dot"></span> عيد الفطر 🎊 <span class="badge">نشط</span></div>
-      <div class="occ-tab" onclick="setOccTab(this)">يوم التأسيس 🏛️</div>
-      <div class="occ-tab" onclick="setOccTab(this)">رمضان 🌙</div>
-      <div class="occ-tab" onclick="setOccTab(this)">اليوم الوطني 🇸🇦</div>
-      <div class="occ-tab" onclick="setOccTab(this)">عيد الأضحى 🐑</div>
+      <div class="occ-tab active" data-occ="all" onclick="setOccTab(this)"><span class="dot"></span> الكل</div>
+      <div class="occ-tab" data-occ="تصفية بداية السنة" onclick="setOccTab(this)">تصفية بداية السنة 🏷️</div>
+      <div class="occ-tab" data-occ="يوم التأسيس" onclick="setOccTab(this)">يوم التأسيس 🏛️</div>
+      <div class="occ-tab" data-occ="رمضان ١٤٤٧" onclick="setOccTab(this)">رمضان 🌙</div>
+      <div class="occ-tab" data-occ="عيد الفطر ١٤٤٧" onclick="setOccTab(this)"><span class="dot"></span> عيد الفطر 🎊 <span class="badge">نشط</span></div>
+      <div class="occ-tab" data-occ="عيد الأضحى" onclick="setOccTab(this)">عيد الأضحى 🐑</div>
+      <div class="occ-tab" data-occ="موسم الانتقال والصيف" onclick="setOccTab(this)">موسم الانتقال والصيف 🏡</div>
+      <div class="occ-tab" data-occ="العودة للمدارس" onclick="setOccTab(this)">العودة للمدارس 🎒</div>
+      <div class="occ-tab" data-occ="اليوم الوطني ٩٦" onclick="setOccTab(this)">اليوم الوطني 🇸🇦</div>
+      <div class="occ-tab" data-occ="الجمعة البيضاء و11.11" onclick="setOccTab(this)">الجمعة البيضاء و11.11 🛍️</div>
+      <div class="occ-tab" data-occ="تصفية نهاية السنة" onclick="setOccTab(this)">تصفية نهاية السنة 🎯</div>
     </div>
   </div>
 
@@ -696,16 +701,16 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
 <div class="page" id="page-dashboard">
   <div class="dash-topbar">
     <div class="dash-store-info"><div class="dash-store-avatar">🛋️</div><div><div style="display:flex;align-items:center;gap:8px"><span class="dash-store-name" id="dash-store-name">جاري التحميل...</span><span class="dash-store-plan">⭐ مميز</span></div><div style="font-size:12px;color:var(--muted);margin-top:1px" id="dash-store-email"></div></div></div>
-    <div class="dash-stats"><div class="ds-stat"><div class="ds-stat-num" id="stat-products">٠</div><div class="ds-stat-lbl">عرض نشط</div></div><div class="ds-stat"><div class="ds-stat-num">٧</div><div class="ds-stat-lbl">مناسبات</div></div></div>
+    <div class="dash-stats"><div class="ds-stat"><div class="ds-stat-num" id="stat-products">٠</div><div class="ds-stat-lbl">عرض نشط</div></div><div class="ds-stat"><div class="ds-stat-num">١٠</div><div class="ds-stat-lbl">مناسبات</div></div></div>
     <button class="dash-logout" onclick="doLogout()">تسجيل الخروج</button>
   </div>
   <div class="dash-body">
     <div>
       <div class="dash-sec-title">إدارة العروض حسب المناسبة</div>
       <div class="dash-occasions">
-        <div class="docc-card active-occ open" id="occ-eid">
-          <div class="docc-head"><span class="docc-emoji">🎊</span><div class="docc-info"><div class="docc-name">عيد الفطر ١٤٤٧</div><div class="docc-date">نشط الآن</div></div><span style="background:var(--orangeP);color:var(--orange);border:1px solid rgba(255,122,0,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">نشط</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('عيد الفطر ١٤٤٧')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-eid')">▲ إخفاء</button></div></div>
-          <div class="docc-deals" id="deals-occ-eid"><div class="docc-empty">جاري تحميل العروض...</div></div>
+        <div class="docc-card" id="occ-newyear">
+          <div class="docc-head"><span class="docc-emoji">🏷️</span><div class="docc-info"><div class="docc-name">تصفية بداية السنة</div><div class="docc-date">يناير</div></div><span style="background:var(--blueP);color:var(--blue);border:1px solid rgba(37,99,235,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">قادم</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('تصفية بداية السنة')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-newyear')">▼ عرض</button></div></div>
+          <div class="docc-deals" id="deals-occ-newyear"><div class="docc-empty">لا توجد عروض بعد</div></div>
         </div>
         <div class="docc-card" id="occ-taasis">
           <div class="docc-head"><span class="docc-emoji">🏛️</span><div class="docc-info"><div class="docc-name">يوم التأسيس</div><div class="docc-date">٢٢ فبراير ٢٠٢٦</div></div><span style="background:var(--blueP);color:var(--blue);border:1px solid rgba(37,99,235,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">قادم</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('يوم التأسيس')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-taasis')">▼ عرض</button></div></div>
@@ -715,9 +720,33 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
           <div class="docc-head"><span class="docc-emoji">🌙</span><div class="docc-info"><div class="docc-name">رمضان ١٤٤٧</div><div class="docc-date">مارس ٢٠٢٦</div></div><span style="background:var(--blueP);color:var(--blue);border:1px solid rgba(37,99,235,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">قادم</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('رمضان ١٤٤٧')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-ramadan')">▼ عرض</button></div></div>
           <div class="docc-deals" id="deals-occ-ramadan"><div class="docc-empty">لا توجد عروض بعد</div></div>
         </div>
+        <div class="docc-card active-occ open" id="occ-eid">
+          <div class="docc-head"><span class="docc-emoji">🎊</span><div class="docc-info"><div class="docc-name">عيد الفطر ١٤٤٧</div><div class="docc-date">نشط الآن</div></div><span style="background:var(--orangeP);color:var(--orange);border:1px solid rgba(255,122,0,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">نشط</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('عيد الفطر ١٤٤٧')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-eid')">▲ إخفاء</button></div></div>
+          <div class="docc-deals" id="deals-occ-eid"><div class="docc-empty">جاري تحميل العروض...</div></div>
+        </div>
+        <div class="docc-card" id="occ-adha">
+          <div class="docc-head"><span class="docc-emoji">🐑</span><div class="docc-info"><div class="docc-name">عيد الأضحى</div><div class="docc-date">قريباً</div></div><span style="background:var(--blueP);color:var(--blue);border:1px solid rgba(37,99,235,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">قادم</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('عيد الأضحى')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-adha')">▼ عرض</button></div></div>
+          <div class="docc-deals" id="deals-occ-adha"><div class="docc-empty">لا توجد عروض بعد</div></div>
+        </div>
+        <div class="docc-card" id="occ-summer">
+          <div class="docc-head"><span class="docc-emoji">🏡</span><div class="docc-info"><div class="docc-name">موسم الانتقال والصيف</div><div class="docc-date">مايو – أغسطس</div></div><span style="background:var(--blueP);color:var(--blue);border:1px solid rgba(37,99,235,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">قادم</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('موسم الانتقال والصيف')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-summer')">▼ عرض</button></div></div>
+          <div class="docc-deals" id="deals-occ-summer"><div class="docc-empty">لا توجد عروض بعد</div></div>
+        </div>
+        <div class="docc-card" id="occ-school">
+          <div class="docc-head"><span class="docc-emoji">🎒</span><div class="docc-info"><div class="docc-name">العودة للمدارس</div><div class="docc-date">أغسطس – سبتمبر</div></div><span style="background:var(--blueP);color:var(--blue);border:1px solid rgba(37,99,235,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">قادم</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('العودة للمدارس')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-school')">▼ عرض</button></div></div>
+          <div class="docc-deals" id="deals-occ-school"><div class="docc-empty">لا توجد عروض بعد</div></div>
+        </div>
         <div class="docc-card" id="occ-national">
           <div class="docc-head"><span class="docc-emoji">🇸🇦</span><div class="docc-info"><div class="docc-name">اليوم الوطني ٩٦</div><div class="docc-date">٢٣ سبتمبر ٢٠٢٦</div></div><span style="background:var(--blueP);color:var(--blue);border:1px solid rgba(37,99,235,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">قادم</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('اليوم الوطني ٩٦')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-national')">▼ عرض</button></div></div>
           <div class="docc-deals" id="deals-occ-national"><div class="docc-empty">لا توجد عروض بعد</div></div>
+        </div>
+        <div class="docc-card" id="occ-blackfriday">
+          <div class="docc-head"><span class="docc-emoji">🛍️</span><div class="docc-info"><div class="docc-name">الجمعة البيضاء و11.11</div><div class="docc-date">نوفمبر</div></div><span style="background:var(--blueP);color:var(--blue);border:1px solid rgba(37,99,235,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">قادم</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('الجمعة البيضاء و11.11')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-blackfriday')">▼ عرض</button></div></div>
+          <div class="docc-deals" id="deals-occ-blackfriday"><div class="docc-empty">لا توجد عروض بعد</div></div>
+        </div>
+        <div class="docc-card" id="occ-yearend">
+          <div class="docc-head"><span class="docc-emoji">🎯</span><div class="docc-info"><div class="docc-name">تصفية نهاية السنة</div><div class="docc-date">ديسمبر</div></div><span style="background:var(--blueP);color:var(--blue);border:1px solid rgba(37,99,235,.2);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700">قادم</span><div class="docc-actions"><button class="btn-add-deal" onclick="openModal('تصفية نهاية السنة')">+ إضافة عرض</button><button class="btn-view-deals" onclick="toggleOcc('occ-yearend')">▼ عرض</button></div></div>
+          <div class="docc-deals" id="deals-occ-yearend"><div class="docc-empty">لا توجد عروض بعد</div></div>
         </div>
       </div>
     </div>
@@ -745,7 +774,12 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
         <div class="side-card-title">المناسبات القادمة</div>
         <div class="upc-list">
           <div class="upc-item"><span style="font-size:18px">🌙</span><div class="upc-info"><div class="upc-name">رمضان</div><div class="upc-date">مارس ٢٠٢٦</div></div><span class="upc-days">~٥٠ يوم</span></div>
+          <div class="upc-item"><span style="font-size:18px">🐑</span><div class="upc-info"><div class="upc-name">عيد الأضحى</div><div class="upc-date">قريباً</div></div><span class="upc-days">—</span></div>
+          <div class="upc-item"><span style="font-size:18px">🏡</span><div class="upc-info"><div class="upc-name">موسم الانتقال والصيف</div><div class="upc-date">مايو – أغسطس</div></div><span class="upc-days">—</span></div>
+          <div class="upc-item"><span style="font-size:18px">🎒</span><div class="upc-info"><div class="upc-name">العودة للمدارس</div><div class="upc-date">أغسطس – سبتمبر</div></div><span class="upc-days">—</span></div>
           <div class="upc-item"><span style="font-size:18px">🇸🇦</span><div class="upc-info"><div class="upc-name">اليوم الوطني</div><div class="upc-date">سبتمبر ٢٠٢٦</div></div><span class="upc-days">~٢٣٠ يوم</span></div>
+          <div class="upc-item"><span style="font-size:18px">🛍️</span><div class="upc-info"><div class="upc-name">الجمعة البيضاء و11.11</div><div class="upc-date">نوفمبر ٢٠٢٦</div></div><span class="upc-days">—</span></div>
+          <div class="upc-item"><span style="font-size:18px">🎯</span><div class="upc-info"><div class="upc-name">تصفية نهاية السنة</div><div class="upc-date">ديسمبر ٢٠٢٦</div></div><span class="upc-days">—</span></div>
         </div>
       </div>
     </div>
@@ -1031,10 +1065,10 @@ function showPage(n) {
 // DATA LOADING
 // ═══════════════════════════════════════
 async function loadStats() {
-  const { count: d } = await sb.from("products").select("*", { count: "exact", head: true }).eq("is_available", true);
-  const { count: s } = await sb.from("stores").select("*", { count: "exact", head: true });
-  if (d) document.getElementById("stat-total-deals").textContent = d.toString();
-  if (s) document.getElementById("stat-total-stores").textContent = s.toString();
+  const { data: d } = await sb.from("products").select("id").eq("is_available", true);
+  const { data: s } = await sb.from("stores").select("id");
+  document.getElementById("stat-total-deals").textContent = (d ? d.length : 0).toString();
+  document.getElementById("stat-total-stores").textContent = (s ? s.length : 0).toString();
 }
 
 const pCache = {}; let allProducts = [];
@@ -1092,6 +1126,7 @@ function applyFilters() {
   const clearBtn = document.getElementById('search-clear');
   if (clearBtn) clearBtn.style.display = currentSearch ? 'block' : 'none';
   let results = [...allProducts];
+  if (currentOccFilter !== 'all') results = results.filter(p => p.occasion === currentOccFilter);
   if (currentSearch) { const q = currentSearch.toLowerCase(); results = results.filter(p => (p.name_ar && p.name_ar.toLowerCase().includes(q)) || (p.description && p.description.toLowerCase().includes(q))); }
   if (currentCat !== 'all') results = results.filter(p => p.category === currentCat);
   if (currentMinDisc > 0) results = results.filter(p => Math.round((1 - p.discounted_price / p.original_price) * 100) >= currentMinDisc);
@@ -1109,7 +1144,8 @@ function setSort(el, sort) { document.querySelectorAll('#sort-chips .adv-chip').
 function setDisc(el, minDisc) { document.querySelectorAll('#disc-chips .adv-chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); currentMinDisc = minDisc; applyFilters(); }
 function onPriceRange(input) { currentMaxPrice = parseInt(input.value); const label = document.getElementById('price-range-label'); if (label) label.textContent = currentMaxPrice >= 20000 ? 'الكل' : `حتى ${currentMaxPrice.toLocaleString('ar-SA')} ر.س`; applyFilters(); }
 function clearSearch() { document.getElementById('search-input').value = ''; currentSearch = ''; document.getElementById('search-clear').style.display = 'none'; applyFilters(); }
-function setOccTab(el) { document.querySelectorAll('.occ-tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); }
+let currentOccFilter = 'all';
+function setOccTab(el) { document.querySelectorAll('.occ-tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); currentOccFilter = el.dataset.occ || 'all'; applyFilters(); }
 
 async function loadStores() {
   const { data: stores } = await sb.from("stores").select("*").limit(8);
@@ -1323,7 +1359,7 @@ async function submitDeal() {
   if (!name || !pOld || !pNew) { showToast("⚠️ أدخل اسم المنتج والسعرين"); return; }
   if (!currentStore) { showToast("❌ لا يوجد متجر مرتبط"); return; }
   const btn = document.getElementById("submit-deal-btn"); btn.disabled = true; btn.innerHTML = 'جاري النشر... <span class="spinner"></span>';
-  const { error } = await sb.from("products").insert({ store_id: currentStore.id, name_ar: name, description: desc, category: cat, original_price: pOld, discounted_price: pNew, is_available: true, is_featured: false, images: imgs.length > 0 ? imgs : null });
+  const { error } = await sb.from("products").insert({ store_id: currentStore.id, name_ar: name, description: desc, category: cat, original_price: pOld, discounted_price: pNew, is_available: true, is_featured: false, images: imgs.length > 0 ? imgs : null, occasion: currentOcc });
   btn.disabled = false; btn.innerHTML = "نشر العرض ✓";
   if (error) { showToast("❌ حدث خطأ: " + error.message); return; }
   closeModal(); showToast("✅ تم نشر العرض بنجاح!"); await loadProducts();
