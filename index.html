@@ -1235,6 +1235,7 @@ async function doSignup() {
   const btn = document.getElementById('signup-submit-btn');
   btn.disabled = true; btn.innerHTML = 'جاري التسجيل... <span class="spinner"></span>';
 
+  try {
   // تتبع بدء التسجيل
   await trackSignupEvent('signup_submitted', { email, store_name: storeName });
 
@@ -1292,6 +1293,12 @@ async function doSignup() {
       closeSignupForm();
       showToast('🎉 مرحباً بك! يمكنك الآن تسجيل الدخول');
     }, 2500);
+  }
+  } catch (e) {
+    console.error('Signup error:', e);
+    showSignupError('حدث خطأ غير متوقع، حاول مرة أخرى');
+  } finally {
+    btn.disabled = false; btn.innerHTML = 'إنشاء الحساب ✓';
   }
 }
 
