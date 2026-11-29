@@ -660,6 +660,7 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
     <div class="form-group"><label class="form-label">البريد الإلكتروني</label><div class="input-wrap"><span class="input-icon">✉️</span><input class="form-input" style="padding-right:44px" type="email" placeholder="store@3roudhi.com" id="login-email"></div></div>
     <div class="form-group"><label class="form-label">كلمة المرور</label><div class="input-wrap"><span class="input-icon">🔒</span><input class="form-input" style="padding-right:44px" type="password" placeholder="••••••••" id="login-pass"><button class="eye-btn" onclick="togglePass()" id="eye-btn">👁️</button></div></div>
     <button class="login-btn" onclick="doLogin()" id="login-submit-btn">تسجيل الدخول</button>
+    <div style="text-align:center;margin-top:10px"><a href="#" onclick="sendResetEmail();return false" style="color:var(--orange);font-size:13px;font-weight:600">نسيت كلمة المرور؟</a></div>
     <div class="login-divider"><span>أو</span></div>
     <button class="register-btn" onclick="showSignupForm()">🏪 سجّل متجرك الآن — مجاناً</button>
     <p style="text-align:center;font-size:12px;color:var(--dim);margin-top:8px;">في 30 ثانية</p>
@@ -671,6 +672,16 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
 </div>
 
 <!-- ═══════════ SIGNUP MODAL ═══════════ -->
+<div class="modal-overlay" id="reset-modal" style="display:none;align-items:center;justify-content:center;">
+  <div class="modal" style="max-width:420px;width:95%;">
+    <div class="modal-title">🔒 كلمة مرور جديدة</div>
+    <p style="text-align:center;color:var(--dim);font-size:13px;margin-bottom:20px">اختر كلمة مرور جديدة لحسابك (٨ أحرف على الأقل)</p>
+    <div id="reset-error" style="display:none;background:var(--redP);border:1px solid var(--red);border-radius:9px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--red);font-weight:600;"></div>
+    <div class="form-group"><label class="form-label">كلمة المرور الجديدة</label><input class="form-input" type="password" id="reset-pass1" autocomplete="new-password"></div>
+    <div class="form-group"><label class="form-label">تأكيد كلمة المرور</label><input class="form-input" type="password" id="reset-pass2" autocomplete="new-password"></div>
+    <button class="login-btn" id="reset-submit-btn" onclick="submitNewPassword()">حفظ كلمة المرور</button>
+  </div>
+</div>
 <div class="modal-overlay" id="signup-modal" style="display:none;align-items:center;justify-content:center;">
   <div class="modal" style="max-width:500px;width:95%;max-height:90vh;overflow-y:auto;">
     <button class="modal-close" onclick="closeSignupForm()">✕</button>
@@ -1030,9 +1041,16 @@ window.trackPageView = trackPageView;
 // INIT
 // ═══════════════════════════════════════
 window.addEventListener("DOMContentLoaded", async () => {
+  const isRecovery = /type=recovery/.test(window.location.hash);
   sb = createClient(SUPABASE_URL, SUPABASE_ANON);
+  sb.auth.onAuthStateChange((event) => { if (event === "PASSWORD_RECOVERY") openResetModal(); });
   const { data: { session } } = await sb.auth.getSession();
-  if (session) {
+  if (session && isRecovery) {
+    await loadPublicDeals(); await loadStores(); await loadStats();
+    openResetModal();
+  } else if (session && await isAdminUser(session.user)) {
+    showPage("admin"); loadAdminData();
+  } else if (session) {
     await loadDashboard(session.user);
     showPage("dashboard");
   } else {
@@ -1482,6 +1500,32 @@ function generateReport() {
 // ADMIN PANEL
 // ═══════════════════════════════════════
 // الدخول للإدارة يكون بحساب Supabase مسجّل في جدول admins (لا توجد كلمة مرور داخل الكود)
+function openResetModal() { const m = document.getElementById("reset-modal"); if (m) m.style.display = "flex"; }
+async function submitNewPassword() {
+  const p1 = document.getElementById("reset-pass1").value, p2 = document.getElementById("reset-pass2").value;
+  const err = document.getElementById("reset-error"); err.style.display = "none";
+  const fail = m => { err.textContent = m; err.style.display = "block"; };
+  if (p1.length < 8) return fail("كلمة المرور لازم تكون ٨ أحرف على الأقل");
+  if (p1 !== p2) return fail("كلمتا المرور غير متطابقتين");
+  const btn = document.getElementById("reset-submit-btn"); btn.disabled = true;
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  btn.disabled = false;
+  if (error) return fail(error.message);
+  document.getElementById("reset-modal").style.display = "none";
+  history.replaceState(null, "", window.location.pathname);
+  showToast("✅ تم حفظ كلمة المرور الجديدة");
+  const { data: { user } } = await sb.auth.getUser();
+  if (await isAdminUser(user)) { showPage("admin"); loadAdminData(); }
+  else { await loadDashboard(user); showPage("dashboard"); }
+}
+async function sendResetEmail() {
+  const email = document.getElementById("login-email").value.trim();
+  if (!email) { showLoginError("اكتب بريدك الإلكتروني أولاً ثم اضغط «نسيت كلمة المرور؟»"); return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/" });
+  if (error) { showLoginError(error.message); return; }
+  showToast("📧 أرسلنا رابط تغيير كلمة المرور إلى بريدك");
+}
+window.submitNewPassword = submitNewPassword; window.sendResetEmail = sendResetEmail;
 async function isAdminUser(user) {
   if (!user) return false;
   const { data } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
