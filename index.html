@@ -1080,7 +1080,7 @@ const pCache = {}; let allProducts = [];
 // متاجر التجربة: تظهر عروضها كـ"عرض توضيحي" ولا تُحسب في الأرقام ولا تظهر في قائمة المتاجر
 const DEMO_STORE_PATTERN = /هوم سنتر|تجريبي|test|demo/i;
 function isDemoStore(st) { return !!st && DEMO_STORE_PATTERN.test(st.name_ar || ""); }
-function storeLabel(st) { return isDemoStore(st) ? "متجر تجريبي" : ((st && st.name_ar) || "متجر"); }
+function storeLabel(st) { if (isDemoStore(st)) return /تجريبي/.test(st.name_ar || "") ? st.name_ar : "حساب تجريبي"; return (st && st.name_ar) || "متجر"; }
 async function loadPublicDeals() {
   const { data: products } = await sb.from("products").select("*,stores(*)").eq("is_available", true).order("created_at", { ascending: false }).limit(12);
   if (!products) return;
@@ -1164,7 +1164,7 @@ async function loadStores() {
   const grid = document.getElementById("stores-grid");
   if (stores.length === 0) { grid.innerHTML = '<div style="grid-column:span 4;text-align:center;padding:20px;color:var(--muted);font-size:14px">كن أول متجر شريك في عُروضي 🚀 <a href="#" onclick="showPage(\'login\');setTimeout(showSignupForm,150);return false" style="color:var(--orange);font-weight:700">سجّل متجرك مجاناً</a></div>'; return; }
   grid.innerHTML = "";
-  stores.forEach(s => { grid.insertAdjacentHTML("beforeend", `<div class="store-card"><div class="store-avatar">🛋️</div><div><div class="store-name">${s.name_ar}</div><div class="store-meta">${s.city || "الرياض"}</div><div class="store-verified">✅ موثّق</div></div></div>`); });
+  stores.forEach(s => { grid.insertAdjacentHTML("beforeend", `<div class="store-card"><div class="store-avatar">🛋️</div><div><div class="store-name">${s.name_ar}</div><div class="store-meta">${s.city || "الرياض"}</div>${s.is_verified ? '<div class="store-verified">✅ موثّق</div>' : ""}</div></div>`); });
 }
 
 // ═══════════════════════════════════════
