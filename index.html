@@ -1413,7 +1413,7 @@ function openProductDetail(product, store) {
     <button class="detail-close" onclick="closeProductDetail()">✕</button>
     <div class="detail-gallery"><div class="detail-gallery-imgs" id="gallery-imgs">${galleryHTML}</div>${showNav ? '<button class="gallery-nav gallery-prev" onclick="galleryMove(-1)">›</button><button class="gallery-nav gallery-next" onclick="galleryMove(1)">‹</button>' : ""}<div class="gallery-dots">${dots}</div><div class="detail-disc-badge">-${disc}٪</div></div>
     <div class="detail-body">
-      <div class="detail-store-row"><div class="detail-store-avatar">🛋️</div><div><div class="detail-store-name">${sn}</div><div style="font-size:11px;color:var(--muted)">✅ متجر موثّق</div></div></div>
+      <div class="detail-store-row"><div class="detail-store-avatar">🛋️</div><div><div class="detail-store-name">${sn}</div>${store?.is_verified && !isDemoStore(store) ? '<div style="font-size:11px;color:var(--muted)">✅ متجر موثّق</div>' : ""}</div></div>
       <div class="detail-title">${product.name_ar}</div>
       ${product.description ? `<div class="detail-desc">${product.description}</div>` : ""}
       <div class="detail-price-row"><span class="detail-price-new">${product.discounted_price.toLocaleString("ar-SA")} ر.س</span><span class="detail-price-old">${product.original_price.toLocaleString("ar-SA")} ر.س</span><span class="detail-price-save">وفّر ${saved} ر.س</span></div>
