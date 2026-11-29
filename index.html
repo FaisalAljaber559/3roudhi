@@ -981,7 +981,6 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
 const SUPABASE_URL = "https://avigdujywxlgahoakdvj.supabase.co";
 const SUPABASE_ANON = "sb_publishable_O8PBOziG71unQ917IG30sw_7iQHwugv";
 // كلمة مرور الأدمن (غيّرها لكلمة سرية)
-const ADMIN_PASSWORD = "admin3roudhi2026";
 const { createClient } = supabase;
 let sb;
 
@@ -1184,11 +1183,12 @@ async function doLogin() {
   if (error) {
     const msgs = { 'Invalid login credentials': 'البريد أو كلمة المرور غير صحيحة', 'Email not confirmed': 'يرجى تأكيد بريدك الإلكتروني أولاً', 'Too many requests': 'محاولات كثيرة، انتظر قليلاً' };
     showLoginError(msgs[error.message] || error.message);
-    await trackSignupEvent('login_failed', { email, error: error.message });
+    await trackSignupEvent('login_failed', { error: error.message });
     return;
   }
+  if (await isAdminUser(data.user)) { showToast("🛠️ مرحباً بك في لوحة الإدارة"); showPage("admin"); loadAdminData(); return; }
   showToast("✅ مرحباً! جاري تحميل لوحة التحكم...");
-  await trackSignupEvent('login_success', { email });
+  await trackSignupEvent('login_success', {});
   await loadDashboard(data.user);
   setTimeout(() => showPage("dashboard"), 800);
 }
@@ -1250,7 +1250,7 @@ async function doSignup() {
 
   try {
   // تتبع بدء التسجيل
-  await trackSignupEvent('signup_submitted', { email, store_name: storeName });
+  await trackSignupEvent('signup_submitted', { store_name: storeName });
 
   // 1. إنشاء المستخدم في Auth
   const { data, error } = await sb.auth.signUp({ email, password });
@@ -1264,7 +1264,7 @@ async function doSignup() {
     };
     const errMsg = msgs[error.message] || error.message;
     showSignupError(errMsg);
-    await trackSignupEvent('signup_failed', { email, error: error.message });
+    await trackSignupEvent('signup_failed', { error: error.message });
     return;
   }
 
@@ -1283,7 +1283,7 @@ async function doSignup() {
 
     if (storeErr) {
       console.warn('Store error:', storeErr.message);
-      await trackSignupEvent('store_creation_failed', { email, store_name: storeName, error: storeErr.message });
+      await trackSignupEvent('store_creation_failed', { store_name: storeName, error: storeErr.message });
       showSignupError('تم إنشاء حسابك لكن حدث خطأ في إنشاء المتجر: ' + storeErr.message);
       btn.disabled = false; btn.innerHTML = 'إنشاء الحساب ✓';
       return;
@@ -1293,7 +1293,7 @@ async function doSignup() {
   }
 
   // تتبع النجاح
-  await trackSignupEvent('signup_success', { email, store_name: storeName });
+  await trackSignupEvent('signup_success', { store_name: storeName });
 
   btn.disabled = false; btn.innerHTML = 'إنشاء الحساب ✓';
 
@@ -1481,14 +1481,18 @@ function generateReport() {
 // ═══════════════════════════════════════
 // ADMIN PANEL
 // ═══════════════════════════════════════
-function showAdminLogin() {
-  const pass = prompt('🔒 كلمة مرور الإدارة:');
-  if (pass === ADMIN_PASSWORD) {
-    showPage('admin');
-    loadAdminData();
-  } else if (pass !== null) {
-    showToast('❌ كلمة المرور غير صحيحة');
-  }
+// الدخول للإدارة يكون بحساب Supabase مسجّل في جدول admins (لا توجد كلمة مرور داخل الكود)
+async function isAdminUser(user) {
+  if (!user) return false;
+  const { data } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  return !!data;
+}
+async function showAdminLogin() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) { showToast('🔒 سجّل دخولك بحساب الإدارة أولاً'); showPage('login'); return; }
+  if (!(await isAdminUser(user))) { showToast('❌ هذا الحساب ليس حساب إدارة'); return; }
+  showPage('admin');
+  loadAdminData();
 }
 
 async function loadAdminData() {
