@@ -11,8 +11,8 @@
   gtag('config', 'G-60P48XPE7P');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عُروضي | أفضل عروض الأثاث في الرياض – خصومات تصل إلى ٧٠٪</title>
-<meta name="description" content="منصة عروض الأثاث الأولى في الرياض – تصفح أحدث الخصومات من أكبر محلات الأثاث">
+<title>عُروضي | عروض محلات الأثاث في الرياض في مكان واحد</title>
+<meta name="description" content="منصة تجمع عروض محلات الأثاث في الرياض – تصفح الخصومات حسب المناسبة">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -479,17 +479,17 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-content">
-        <div class="hero-badge fade-up"><span class="live-dot"></span> عروض نشطة الآن · عيد الفطر ١٤٤٧</div>
+        <div class="hero-badge fade-up"><span class="live-dot"></span> عروض محلات الأثاث في الرياض · محدّثة باستمرار</div>
         <h1 class="fade-up-1">أفضل عروض الأثاث <span>في الرياض 🛋️</span></h1>
-        <p class="hero-sub fade-up-2">خصومات تصل إلى ٧٠٪ من أكبر محلات الأثاث — مرتّبة حسب المناسبة، محدّثة مباشرةً.</p>
+        <p class="hero-sub fade-up-2">عروض وخصومات محلات الأثاث في الرياض في مكان واحد — مرتّبة حسب المناسبة.</p>
         <div class="hero-cta fade-up-3">
           <button class="btn-primary" onclick="document.getElementById('deals-section').scrollIntoView({behavior:'smooth'})">🔥 استعرض العروض</button>
-          <button class="btn-secondary" onclick="trackPageView('signup_intent');showPage('login')">🏪 أضف متجرك</button>
+          <button class="btn-secondary" onclick="trackPageView('signup_intent');showPage('login');setTimeout(showSignupForm,150)">🏪 أضف متجرك</button>
         </div>
-        <div class="hero-stats fade-up-3">
+        <div class="hero-stats fade-up-3" id="hero-stats" style="display:none">
           <div class="stat-item"><span class="stat-num" id="stat-total-deals">٠</span><span class="stat-lbl">عرض نشط</span></div>
           <div class="stat-item"><span class="stat-num" id="stat-total-stores">٠</span><span class="stat-lbl">متجر مشارك</span></div>
-          <div class="stat-item"><span class="stat-num">٧٠٪</span><span class="stat-lbl">أعلى خصم</span></div>
+          <div class="stat-item"><span class="stat-num" id="stat-max-disc">—</span><span class="stat-lbl">أعلى خصم</span></div>
         </div>
       </div>
       <div class="hero-visual">
@@ -502,7 +502,7 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
               <span style="background:var(--orange);color:#fff;padding:4px 13px;border-radius:100px;font-size:11px;font-weight:800;">مجاني</span>
             </div>
             <div style="margin-top:12px;">
-              <div class="promo-title" style="font-size:26px;line-height:1.25;margin-bottom:14px;">وصّل عروضك<br>لآلاف العملاء</div>
+              <div class="promo-title" style="font-size:26px;line-height:1.25;margin-bottom:14px;">وصّل عروضك<br>للمتسوقين في الرياض</div>
               <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
                 <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:rgba(255,255,255,0.82);"><span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(255,122,0,0.20);border:1px solid rgba(255,122,0,0.50);color:#FF9933;font-size:9px;font-weight:900;flex-shrink:0;">✓</span>زيادة المبيعات بدون إعلانات</div>
                 <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:rgba(255,255,255,0.82);"><span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(255,122,0,0.20);border:1px solid rgba(255,122,0,0.50);color:#FF9933;font-size:9px;font-weight:900;flex-shrink:0;">✓</span>جمهور جاهز للشراء</div>
@@ -526,7 +526,7 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
       <div class="occ-tab" data-occ="تصفية بداية السنة" onclick="setOccTab(this)">تصفية بداية السنة 🏷️</div>
       <div class="occ-tab" data-occ="يوم التأسيس" onclick="setOccTab(this)">يوم التأسيس 🏛️</div>
       <div class="occ-tab" data-occ="رمضان ١٤٤٧" onclick="setOccTab(this)">رمضان 🌙</div>
-      <div class="occ-tab" data-occ="عيد الفطر ١٤٤٧" onclick="setOccTab(this)"><span class="dot"></span> عيد الفطر 🎊 <span class="badge">نشط</span></div>
+      <div class="occ-tab" data-occ="عيد الفطر ١٤٤٧" onclick="setOccTab(this)"><span class="dot"></span> عيد الفطر 🎊</div>
       <div class="occ-tab" data-occ="عيد الأضحى" onclick="setOccTab(this)">عيد الأضحى 🐑</div>
       <div class="occ-tab" data-occ="موسم الانتقال والصيف" onclick="setOccTab(this)">موسم الانتقال والصيف 🏡</div>
       <div class="occ-tab" data-occ="العودة للمدارس" onclick="setOccTab(this)">العودة للمدارس 🎒</div>
@@ -606,7 +606,7 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
         <span class="owner-badge"><span class="owner-badge-icon"></span> أصحاب المتاجر</span>
         <span class="owner-free-tag">مجاني</span>
       </div>
-      <h2 class="owner-title">وصّل عروضك<br>لآلاف العملاء</h2>
+      <h2 class="owner-title">وصّل عروضك<br>للمتسوقين في الرياض</h2>
       <p class="owner-desc">انضم كشريك مؤسس واستفد من الظهور المجاني في مرحلة الإطلاق</p>
       <ul class="owner-features">
         <li><span class="owner-check">✓</span> زيادة المبيعات بدون إعلانات</li>
@@ -624,23 +624,23 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
       </div>
     </div>
     <div class="merchant-banner">
-      <div><div class="mb-title">هل لديك متجر أثاث؟ 🏪</div><div class="mb-sub">انضم لمنصة عُروضي وأضف عروضك أمام آلاف المتسوقين في الرياض — مجاناً الآن.</div></div>
-      <button class="mb-btn" onclick="trackPageView('signup_intent_banner');showPage('login')">أضف متجرك الآن ←</button>
+      <div><div class="mb-title">هل لديك متجر أثاث؟ 🏪</div><div class="mb-sub">انضم لمنصة عُروضي وأضف عروضك أمام المتسوقين في الرياض — مجاناً الآن.</div></div>
+      <button class="mb-btn" onclick="trackPageView('signup_intent_banner');showPage('login');setTimeout(showSignupForm,150)">أضف متجرك الآن ←</button>
     </div>
   </div>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-top">
-        <div><div class="footer-logo">عُروضي<em>.</em></div><p class="footer-desc">منصة عروض الأثاث الأولى في الرياض — نجمع أفضل الخصومات من أكبر المتاجر في مكان واحد.</p></div>
-        <div class="footer-col"><h5>للمتسوقين</h5><ul><li><a href="#">العروض الحالية</a></li><li><a href="#">المناسبات</a></li><li><a href="#">المتاجر</a></li></ul></div>
-        <div class="footer-col"><h5>للمتاجر</h5><ul><li><a href="#" onclick="showPage('login');return false">تسجيل الدخول</a></li><li><a href="#">الباقات</a></li><li><a href="#">الدعم</a></li></ul></div>
-        <div class="footer-col"><h5>تواصل معنا</h5><ul><li><a href="https://wa.me/966580219009" target="_blank">واتساب</a></li><li><a href="#">إنستقرام</a></li><li><a href="#">تويتر</a></li></ul></div>
+        <div><div class="footer-logo">عُروضي<em>.</em></div><p class="footer-desc">منصة تجمع عروض محلات الأثاث في الرياض في مكان واحد.</p></div>
+        <div class="footer-col"><h5>للمتسوقين</h5><ul><li><a href="#deals-section">العروض الحالية</a></li><li><a href="#occasions">المناسبات</a></li><li><a href="#stores">المتاجر</a></li></ul></div>
+        <div class="footer-col"><h5>للمتاجر</h5><ul><li><a href="#" onclick="showPage('login');return false">تسجيل الدخول</a></li><li><a href="https://wa.me/966580219009?text=%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D8%B9%D9%8F%D8%B1%D9%88%D8%B6%D9%8A" target="_blank">الباقات</a></li><li><a href="https://wa.me/966580219009" target="_blank">الدعم</a></li></ul></div>
+        <div class="footer-col"><h5>تواصل معنا</h5><ul><li><a href="https://wa.me/966580219009" target="_blank">واتساب</a></li></ul></div>
       </div>
       <div class="footer-bottom">
         <p>© ٢٠٢٦ عُروضي · الرياض · جميع الحقوق محفوظة</p>
         <div class="socials">
-          <div class="soc" onclick="showToast('𝕏 تابعنا!')">𝕏</div>
-          <div class="soc" onclick="showToast('📸 إنستقرام!')">📷</div>
+          
+          
           <div class="soc" onclick="window.open('https://wa.me/966580219009','_blank')">💬</div>
         </div>
       </div>
@@ -684,7 +684,7 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
       <div class="form-group"><label class="form-label">البريد الإلكتروني *</label><input class="form-input" id="signup-email" type="email" placeholder="store@example.com"></div>
       <div class="form-group"><label class="form-label">كلمة المرور * (٦ أحرف+)</label><input class="form-input" id="signup-password" type="password" placeholder="••••••••"></div>
     </div>
-    <div class="form-group"><label class="form-label">اسم المتجر *</label><input class="form-input" id="signup-store-name" placeholder="مثال: هوم سنتر الرياض"></div>
+    <div class="form-group"><label class="form-label">اسم المتجر *</label><input class="form-input" id="signup-store-name" placeholder="مثال: معرض الأثاث الحديث"></div>
     <div class="form-row">
       <div class="form-group"><label class="form-label">رقم الهاتف</label><input class="form-input" id="signup-phone" type="tel" placeholder="05xxxxxxxx"></div>
       <div class="form-group"><label class="form-label">واتساب</label><input class="form-input" id="signup-whatsapp" type="tel" placeholder="05xxxxxxxx"></div>
@@ -1065,13 +1065,23 @@ function showPage(n) {
 // DATA LOADING
 // ═══════════════════════════════════════
 async function loadStats() {
-  const { data: d } = await sb.from("products").select("id").eq("is_available", true);
-  const { data: s } = await sb.from("stores").select("id");
-  document.getElementById("stat-total-deals").textContent = (d ? d.length : 0).toString();
-  document.getElementById("stat-total-stores").textContent = (s ? s.length : 0).toString();
+  const { data: d } = await sb.from("products").select("store_id,original_price,discounted_price,stores(name_ar)").eq("is_available", true);
+  const real = (d || []).filter(p => !isDemoStore(p.stores));
+  const storeIds = new Set(real.map(p => p.store_id));
+  const maxDisc = real.reduce((m, p) => Math.max(m, Math.round((1 - p.discounted_price / p.original_price) * 100) || 0), 0);
+  const box = document.getElementById("hero-stats");
+  if (!real.length) { if (box) box.style.display = "none"; return; }
+  if (box) box.style.display = "";
+  document.getElementById("stat-total-deals").textContent = real.length.toLocaleString("ar-SA");
+  document.getElementById("stat-total-stores").textContent = storeIds.size.toLocaleString("ar-SA");
+  document.getElementById("stat-max-disc").textContent = maxDisc.toLocaleString("ar-SA") + "٪";
 }
 
 const pCache = {}; let allProducts = [];
+// متاجر التجربة: تظهر عروضها كـ"عرض توضيحي" ولا تُحسب في الأرقام ولا تظهر في قائمة المتاجر
+const DEMO_STORE_PATTERN = /هوم سنتر|تجريبي|test|demo/i;
+function isDemoStore(st) { return !!st && DEMO_STORE_PATTERN.test(st.name_ar || ""); }
+function storeLabel(st) { return isDemoStore(st) ? "متجر تجريبي" : ((st && st.name_ar) || "متجر"); }
 async function loadPublicDeals() {
   const { data: products } = await sb.from("products").select("*,stores(*)").eq("is_available", true).order("created_at", { ascending: false }).limit(12);
   if (!products) return;
@@ -1090,7 +1100,7 @@ function renderDeals(products) {
   const em = { living_room: "🛋️", bedroom: "🛏️", office: "🪑", decor: "🪴", mixed: "🛋️" };
   products.forEach((p, i) => {
     const disc = Math.round((1 - p.discounted_price / p.original_price) * 100);
-    const sn = p.stores?.name_ar || "متجر";
+    const sn = storeLabel(p.stores); const demo = isDemoStore(p.stores);
     const emoji = em[p.category] || "🛋️";
     const big = i === 0;
     const hot = disc >= 40;
@@ -1106,11 +1116,11 @@ function renderDeals(products) {
         <div class="dc-body">
           <div class="dc-store">${sn}</div>
           <div class="dc-name">${p.name_ar}</div>
-          <div class="dc-rating"><span class="stars">★★★★</span> 4.0</div>
+          ${demo ? '<div class="dc-rating" style="color:var(--orange);font-weight:700">عرض توضيحي</div>' : ""}
           <div class="dc-price"><span class="dc-now">${p.discounted_price.toLocaleString("ar-SA")} ر.س</span><span class="dc-was">${p.original_price.toLocaleString("ar-SA")} ر.س</span></div>
         </div>
         <div class="dc-footer">
-          <div class="dc-timer">⏰ <span class="timer-val">ينتهي قريباً</span></div>
+          <div class="dc-timer"></div>
           <button class="dc-view-btn" onclick="event.stopPropagation();openProductDetail(pCache['${p.id}'].product,pCache['${p.id}'].store)">مشاهدة العرض</button>
         </div>
       </div>`);
@@ -1148,9 +1158,12 @@ let currentOccFilter = 'all';
 function setOccTab(el) { document.querySelectorAll('.occ-tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); currentOccFilter = el.dataset.occ || 'all'; applyFilters(); }
 
 async function loadStores() {
-  const { data: stores } = await sb.from("stores").select("*").limit(8);
+  const { data: live } = await sb.from("products").select("store_id").eq("is_available", true);
+  const liveIds = new Set((live || []).map(p => p.store_id));
+  const { data: all } = await sb.from("stores").select("*");
+  const stores = (all || []).filter(st => liveIds.has(st.id) && !isDemoStore(st)).slice(0, 8);
   const grid = document.getElementById("stores-grid");
-  if (!stores || stores.length === 0) { grid.innerHTML = '<div style="grid-column:span 4;text-align:center;padding:20px;color:var(--muted);font-size:13px">لا توجد متاجر مشاركة بعد</div>'; return; }
+  if (stores.length === 0) { grid.innerHTML = '<div style="grid-column:span 4;text-align:center;padding:20px;color:var(--muted);font-size:14px">كن أول متجر شريك في عُروضي 🚀 <a href="#" onclick="showPage(\'login\');setTimeout(showSignupForm,150);return false" style="color:var(--orange);font-weight:700">سجّل متجرك مجاناً</a></div>'; return; }
   grid.innerHTML = "";
   stores.forEach(s => { grid.insertAdjacentHTML("beforeend", `<div class="store-card"><div class="store-avatar">🛋️</div><div><div class="store-name">${s.name_ar}</div><div class="store-meta">${s.city || "الرياض"}</div><div class="store-verified">✅ موثّق</div></div></div>`); });
 }
@@ -1388,13 +1401,13 @@ function openProductDetail(product, store) {
   let galleryHTML = gImgs.length > 0 ? gImgs.map((u, idx) => `<div class="detail-gallery-img"><img src="${u}" alt="${product.name_ar}" onclick="openLightbox(window._currentGalleryImgs,${idx})" style="cursor:zoom-in" onerror="this.style.display='none'"></div>`).join("") : `<div class="detail-gallery-img">${emoji}</div>`;
   const showNav = gImgs.length > 1;
   const dots = showNav ? gImgs.map((_, i) => `<div class="gallery-dot${i === 0 ? " active" : ""}"></div>`).join("") : "";
-  const sn = store?.name_ar || "المتجر";
+  const sn = storeLabel(store);
   const wa = store?.whatsapp || ""; const ph = store?.phone || ""; const ws = store?.website_url || ""; const mp = store?.google_maps_url || ""; const addr = store?.address || "الرياض، المملكة العربية السعودية";
   let acts = "";
   if (wa) acts += `<a class="detail-btn detail-btn-wa" href="https://wa.me/${wa.replace(/\D/g, "")}" target="_blank" onclick="trackEvent('contact_whatsapp','${product.id}','${store?.id}',{store_name:'${sn}'})">💬 واتساب</a>`;
   if (ph) acts += `<a class="detail-btn detail-btn-phone" href="tel:${ph}" onclick="trackEvent('contact_phone','${product.id}','${store?.id}',{store_name:'${sn}'})">📞 اتصال</a>`;
   if (ws) acts += `<a class="detail-btn detail-btn-site" href="${ws}" target="_blank" onclick="trackEvent('contact_website','${product.id}','${store?.id}',{store_name:'${sn}'})">🌐 الموقع</a>`;
-  if (!acts) acts = `<button class="detail-btn detail-btn-phone" onclick="showToast('📞 تواصل مع المتجر مباشرة')">📞 تواصل مع المتجر</button>`;
+  if (!acts) acts = `<a class="detail-btn detail-btn-wa" href="https://wa.me/966580219009?text=${encodeURIComponent('مرحباً، أبي أستفسر عن عرض: ' + product.name_ar)}" target="_blank">💬 اسأل عن هذا العرض</a>`;
   const mapsSection = mp ? `<div class="detail-maps"><div class="detail-maps-title">📍 موقع المتجر</div><a class="detail-maps-link" href="${mp}" target="_blank"><span style="font-size:18px">📍</span><div class="maps-info"><div class="maps-name">${sn}</div><div class="maps-addr">${addr}</div></div><span>←</span></a></div>` : `<div class="detail-maps"><div class="detail-maps-title">📍 موقع المتجر</div><div class="detail-maps-link" style="opacity:.5"><span style="font-size:18px">📍</span><div class="maps-info"><div class="maps-name">${sn}</div><div class="maps-addr">${addr}</div></div></div></div>`;
   document.getElementById("detail-modal-inner").innerHTML = `
     <button class="detail-close" onclick="closeProductDetail()">✕</button>
@@ -1406,7 +1419,7 @@ function openProductDetail(product, store) {
       <div class="detail-price-row"><span class="detail-price-new">${product.discounted_price.toLocaleString("ar-SA")} ر.س</span><span class="detail-price-old">${product.original_price.toLocaleString("ar-SA")} ر.س</span><span class="detail-price-save">وفّر ${saved} ر.س</span></div>
       <div class="detail-actions">${acts}</div>
       ${mapsSection}
-      <div class="detail-reviews"><div class="detail-reviews-title">تقييمات العملاء</div><div class="stars-row"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star">★</span><span class="review-avg">4.0</span><span class="review-count">(قريباً)</span></div></div>
+      ${isDemoStore(store) ? '<div class="detail-desc" style="color:var(--orange);font-weight:700">هذا عرض توضيحي يبيّن كيف ستظهر عروض المتاجر في عُروضي.</div>' : ""}
     </div>`;
   document.getElementById("detail-overlay").classList.add("open"); document.body.style.overflow = "hidden";
   trackEvent("product_view", product.id, store?.id, { product_name: product.name_ar, store_name: store?.name_ar });
