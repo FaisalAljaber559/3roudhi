@@ -523,10 +523,10 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
   <div class="occasions-bar" id="occasions">
     <div class="occ-tabs">
       <div class="occ-tab active" data-occ="all" onclick="setOccTab(this)"><span class="dot"></span> الكل</div>
-      <div class="occ-tab" data-occ="تصفية بداية السنة" onclick="setOccTab(this)">تصفية بداية السنة 🏷️</div>
+      <div class="occ-tab" data-occ="تصفية بداية السنة" onclick="setOccTab(this)"><span class="dot"></span> تصفية بداية السنة 🏷️ <span class="badge">الموسم القادم</span></div>
       <div class="occ-tab" data-occ="يوم التأسيس" onclick="setOccTab(this)">يوم التأسيس 🏛️</div>
       <div class="occ-tab" data-occ="رمضان ١٤٤٧" onclick="setOccTab(this)">رمضان 🌙</div>
-      <div class="occ-tab" data-occ="عيد الفطر ١٤٤٧" onclick="setOccTab(this)"><span class="dot"></span> عيد الفطر 🎊</div>
+      <div class="occ-tab" data-occ="عيد الفطر ١٤٤٧" onclick="setOccTab(this)">عيد الفطر 🎊</div>
       <div class="occ-tab" data-occ="عيد الأضحى" onclick="setOccTab(this)">عيد الأضحى 🐑</div>
       <div class="occ-tab" data-occ="موسم الانتقال والصيف" onclick="setOccTab(this)">موسم الانتقال والصيف 🏡</div>
       <div class="occ-tab" data-occ="العودة للمدارس" onclick="setOccTab(this)">العودة للمدارس 🎒</div>
@@ -808,6 +808,7 @@ button,input,select,textarea{font-family:"Cairo",sans-serif;}a{text-decoration:n
       <div class="admin-header-badge">👑 مدير النظام</div>
       <button class="refresh-btn" onclick="loadAdminData()">🔄 تحديث</button>
       <button class="admin-back-btn" onclick="showPage('home')">← الرئيسية</button>
+      <button class="admin-back-btn" onclick="doLogout()">🚪 تسجيل الخروج</button>
     </div>
   </div>
   <div class="admin-body">
@@ -1050,9 +1051,11 @@ window.addEventListener("DOMContentLoaded", async () => {
     openResetModal();
   } else if (session && await isAdminUser(session.user)) {
     showPage("admin"); loadAdminData();
+    loadPublicDeals(); loadStores(); loadStats();
   } else if (session) {
     await loadDashboard(session.user);
     showPage("dashboard");
+    loadPublicDeals(); loadStores(); loadStats();
   } else {
     await loadPublicDeals();
     await loadStores();
@@ -1217,7 +1220,7 @@ function showLoginError(msg) {
 }
 
 function togglePass() { const i = document.getElementById("login-pass"); const b = document.getElementById("eye-btn"); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁️" : "🙈"; }
-async function doLogout() { await sb.auth.signOut(); showToast("👋 تم تسجيل الخروج"); setTimeout(() => showPage("home"), 600); }
+async function doLogout() { await sb.auth.signOut(); showToast("👋 تم تسجيل الخروج"); loadPublicDeals(); loadStores(); loadStats(); setTimeout(() => showPage("home"), 600); }
 
 // ═══════════════════════════════════════
 // AUTH — SIGNUP  (مُصلح بالكامل)
